@@ -1,11 +1,11 @@
 {
   "format": "CitePilotCatalog",
   "schema": 1,
-  "revision": 12,
-  "version": "2026-11-30.12",
-  "published_at": "2026-11-30T09:19:24.022677+00:00",
-  "snapshot": "snapshots/0f5e926adda67febc3b244c198b01efbca4dc99c56a3fd86a41d4ec9b68f93e6.json",
-  "sha256": "0f5e926adda67febc3b244c198b01efbca4dc99c56a3fd86a41d4ec9b68f93e6",
+  "revision": 13,
+  "version": "2026-12-03.13",
+  "published_at": "2026-12-03T13:48:38.000716+00:00",
+  "snapshot": "snapshots/d616f6669f304b1cb88e381c73dac47077af398c70075e07ebf9c5a51b8374f7.json",
+  "sha256": "d616f6669f304b1cb88e381c73dac47077af398c70075e07ebf9c5a51b8374f7",
   "journals": [
     {
       "id": "bmemat",
@@ -44,6 +44,13 @@
       "code": "BIOACTIVE MATERIALS",
       "snapshot": "snapshots/e07346219dbdf189bc7b305227554d88853a3d83dcf7f14118a2e74738a50475.json",
       "sha256": "e07346219dbdf189bc7b305227554d88853a3d83dcf7f14118a2e74738a50475"
+    },
+    {
+      "id": "exploration",
+      "name": "Exploration",
+      "code": "EXPLORATION",
+      "snapshot": "snapshots/ff168a94187c045f6f62550f8c4bd38fc56f62b9596928d2bd5d6c3e1be516b8.json",
+      "sha256": "ff168a94187c045f6f62550f8c4bd38fc56f62b9596928d2bd5d6c3e1be516b8"
     }
   ]
 }
