@@ -2,8 +2,7 @@
 const view = document.querySelector('#view');
 const statusBox = document.querySelector('#status');
 const params = new URLSearchParams(location.search);
-const catalog = new URL('../catalog/', location.href);
-const palette = ['#256557', '#9c623a', '#46738d', '#817342', '#97575d', '#536e51'];
+const catalog = new URL(document.documentElement.dataset.catalog,location.href);
 const pageSize = 25;
 function el(tag, className, text) {
   const node = document.createElement(tag);
@@ -17,19 +16,12 @@ function link(text, url, style) {
   return node;
 }
 function path(journal, paper) {
-  const query = new URLSearchParams({journal});
-  if (paper) query.set('paper', paper);
-  return '?' + query;
+  return paper ? '?'+new URLSearchParams({paper}) : './';
 }
 function button(text, handler) {
   const node = el('button', '', text);
   node.addEventListener('click', handler);
   return node;
-}
-function heading(title, note) {
-  const hero = el('section', 'hero');
-  hero.append(el('h1', '', title), el('p', 'meta', note));
-  view.append(hero);
 }
 async function read(url, options) {
   const res = await fetch(url, options);
@@ -37,24 +29,12 @@ async function read(url, options) {
   return res;
 }
 async function loadArticles(journal) {
-  const bytes = await (await read(new URL(journal.snapshot, catalog))).arrayBuffer();
+  const bytes = await (await read(new URL(journal.snapshot, catalog),{signal:AbortSignal.timeout(20000)})).arrayBuffer();
   const hash = Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', bytes)), x => x.toString(16).padStart(2, '0')).join('');
   if (hash !== journal.sha256) throw Error('数据校验失败，请刷新重试。');
   const data = JSON.parse(new TextDecoder().decode(bytes));
   const record = data.journals.find(j => j.id === journal.id);
   return record.articles;
-}
-function home(manifest) {
-  heading('公开期刊库', manifest.journals.length + ' 本期刊 · 最近发布 ' + manifest.published_at.slice(0, 10));
-  const grid = el('section', 'grid');
-  const journals = [...manifest.journals].sort((a,b) => Number(b.id === 'exploration') - Number(a.id === 'exploration'));
-  journals.forEach((journal, i) => {
-    const card = link('', path(journal.id), 'card');
-    card.style.setProperty('--accent', palette[i % palette.length]);
-    card.append(el('strong', '', journal.name), el('small', '', '浏览期刊 →'));
-    grid.append(card);
-  });
-  view.append(grid);
 }
 function paperId(article) {
   return article.doi ? article.doi.toLowerCase() : [article.title, article.year, article.volume, article.issue, article.pages].join("|");
@@ -92,69 +72,121 @@ function showPaper(journal, article) {
   box.append(actions);
   view.append(box);
 }
+function frequencies(rows, values) {
+  const counts = new Map();
+  for (const row of rows) {
+    for (const label of new Set(values(row).filter(Boolean))) counts.set(label, (counts.get(label) || 0) + 1);
+  }
+  return [...counts].sort((a,b) => b[1]-a[1] || a[0].localeCompare(b[0]));
+}
+function panel(parent, title) {
+  const box = el('section','panel');
+  box.append(el('h2','',title));
+  parent.append(box);
+  return box;
+}
 function journalList(journal, articles, manifest) {
-  heading(journal.name, articles.length + ' 条馆藏文献 · 数据更新 ' + manifest.published_at.slice(0,10));
-  const controls = el('div','controls');
-  const input = el('input');
-  input.type = 'search';
-  input.placeholder = '搜索标题、作者、关键词或 DOI';
-  input.setAttribute('aria-label',input.placeholder);
-  const year = el('select');
-  year.setAttribute('aria-label','按年份筛选');
-  year.add(new Option('所有年份',''));
-  [...new Set(articles.map(a => String(a.year || '')).filter(Boolean))].sort().reverse().forEach(y => year.add(new Option(y,y)));
-  controls.append(input, year);
-  const count = el('div','count');
-  count.setAttribute('role','status');
-  const list = el('div'), pages = el('div','pag');
-  view.append(controls,count,list,pages);
-  const entries = articles.map(a => ({article:a, search:[a.title,a.chinese_title,a.doi,...(a.authors || []),...(a.keywords || []),...(a.categories || [])].join(' ').toLowerCase()}));
-  let page = 1;
+  const years = frequencies(articles, a => [String(a.year || '')]).sort((a,b)=>Number(b[0])-Number(a[0]));
+  const types = frequencies(articles, a => [a.paper_type]);
+  function topics(a) {
+    const labels = a.categories || [];
+    if (journal.id === 'exploration' && labels.some(t=>/[\u3400-\u9fff]/.test(t))) return labels.filter(t=>/[\u3400-\u9fff]/.test(t));
+    return labels;
+  }
+  const categories = frequencies(articles, topics);
+  const useKeywords = !categories.length || categories.every(([,n])=>n===articles.length) || journal.id==='jiefangjun-yixue-zazhi';
+  const topicValues = useKeywords ? a => a.keywords || [] : topics;
+  const topicCounts = useKeywords ? frequencies(articles,topicValues) : categories;
+  const heading = el('section','hero'), title=el('div');
+  title.append(el('h1','',journal.name),el('p','','期刊文献馆'));
+  heading.append(title,el('aside','', '馆藏更新 '+manifest.published_at.slice(0,10)));
+  view.append(heading);
+  const layout = el('div','layout'), left=el('aside','left'), center=el('section','center'), right=el('aside','right');
+  layout.append(left,center,right); view.append(layout);
+  const state={topic:'',year:'',type:''};
+  let page=1;
+  const toggles=[];
+  function facet(parent,title,key,counts,limit,chart=false) {
+    if (!counts.length) return;
+    const card=panel(parent,title), rest=el('details');
+    if(counts.length>limit) rest.append(el('summary','','更多（'+(counts.length-limit)+'）'));
+    const max=Math.max(...counts.map(pair=>pair[1]));
+    counts.forEach(([label,n],i)=>{
+      const item=button('',()=>{state[key]=state[key]===label?'':label;page=1;render();});
+      item.className='facet'; item.append(el('span','',label),el('small','',n));
+      const target=i<limit?card:rest; target.append(item); toggles.push({item,key,label});
+      if(chart){const bar=el('div','bar'),fill=el('i');fill.style.width=(n/max*100)+'%';bar.append(fill);target.append(bar);}
+    });
+    if(counts.length>limit) card.append(rest);
+  }
+  facet(left,useKeywords?'高频主题关键词':'研究主题','topic',useKeywords ? topicCounts.slice(0,35) : topicCounts,7);
+  facet(left,'文章类型','type',types,5);
+  center.append(el('h2','','文献检索'));
+  const search=el('label','search'), input=el('input');
+  input.type='search'; input.placeholder='搜索题名、作者、关键词或 DOI'; input.setAttribute('aria-label',input.placeholder);
+  search.append(el('span','','⌕'),input);center.append(search);
+  const line=el('div','line'), count=el('span','count'), sort=el('select');
+  sort.setAttribute('aria-label','排序');sort.add(new Option('年份从新到旧','new'));sort.add(new Option('年份从旧到新','old'));sort.add(new Option('原库顺序','source'));
+  count.setAttribute('role','status');line.append(count,sort);
+  const active=el('div','muted'), list=el('div'), pages=el('div','pag');center.append(line,active,list,pages);
+  const overview=panel(right,'馆藏概览');
+  const stats=[['馆藏文献',articles.length.toLocaleString()],['收录年份',years.length ? [...new Set([years.at(-1)[0],years[0][0]])].join('–'):'—'],['文章类型',types.length]];
+  for(const [key,value] of stats){const stat=el('div','stat');stat.append(el('span','muted',key),el('strong','',value));overview.append(stat);}
+  facet(right,'按年份浏览','year',years,6,true);
+  const recent=panel(right,'最新年份选读');
+  const latest=articles.filter(a=>String(a.year)===years[0]?.[0]).slice(0,3);
+  for(const a of latest) recent.append(link(a.chinese_title || a.title,path(journal.id,paperId(a)),'itemlink'));
+  const entries=articles.map(a=>({a,text:[a.title,a.chinese_title,a.doi,...(a.authors||[]),...(a.keywords||[]),...(a.categories||[])].join(' ').toLowerCase()}));
   function render() {
-    const terms = input.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
-    const matched = entries.filter(e => (!year.value || String(e.article.year) === year.value) && terms.every(term => e.search.includes(term)));
-    const totalPages = Math.max(1,Math.ceil(matched.length/pageSize));
-    count.textContent = matched.length ? '共 ' + matched.length + ' 条结果' : '没有匹配的文章，可调整关键词或年份。';
-    list.replaceChildren();
-    for (const {article:a} of matched.slice((page-1)*pageSize,page*pageSize)) {
-      const row = el('article','row');
-      row.append(link(a.title,path(journal.id,paperId(a)),'paper'));
-      if (a.chinese_title && a.chinese_title !== a.title) row.append(el('p','zh',a.chinese_title));
-      row.append(el('small','count',fields([a.year,a.paper_type,a.authors?.slice(0,3).join(', ')])));
-      list.append(row);
+    const terms=input.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+    const matched=entries.filter(({a,text})=>(!state.year||String(a.year)===state.year)&&(!state.type||a.paper_type===state.type)&&(!state.topic||topicValues(a).includes(state.topic))&&terms.every(t=>text.includes(t)));
+    if(sort.value!=='source') matched.sort((x,y)=>(Number(y.a.year||0)-Number(x.a.year||0))*(sort.value==='new'?1:-1));
+    for(const {item,key,label} of toggles)item.setAttribute('aria-pressed',String(state[key]===label));
+    count.textContent='共 '+matched.length.toLocaleString()+' 条结果';
+    active.replaceChildren();
+    const selected=Object.values(state).filter(Boolean);
+    if(selected.length||terms.length){
+      const clear=button('清除筛选',()=>{state.year=state.topic=state.type='';input.value='';page=1;render();});
+      clear.className='reset'; active.append(document.createTextNode(selected.join(' · ')+'　'),clear);
     }
+    list.replaceChildren();
+    for(const {a} of matched.slice((page-1)*pageSize,page*pageSize)){
+      const row=el('article','row');
+      row.append(link(a.title,path(journal.id,paperId(a)),'paper'));
+      if(a.chinese_title && a.chinese_title!==a.title) row.append(el('p','zh',a.chinese_title));
+      const sub=el('p','sub');if(a.paper_type)sub.append(el('span','pill',a.paper_type));sub.append(document.createTextNode(fields([a.year,a.authors?.slice(0,3).join(', ')])));row.append(sub);list.append(row);
+    }
+    if(!matched.length)list.append(el('p','row muted','没有匹配文献，请调整筛选条件。'));
     pages.replaceChildren();
-    if (totalPages > 1) {
-      const move = delta => { page += delta; render(); controls.scrollIntoView(); };
-      const prev = button('上一页',() => move(-1)), next = button('下一页',() => move(1));
-      prev.disabled = page === 1; next.disabled = page === totalPages;
-      pages.append(prev,el('span','count',page+' / '+totalPages),next);
+    const total=Math.ceil(matched.length/pageSize);
+    if(total>1){
+      function move(delta){page+=delta;render();center.scrollIntoView();}
+      const prev=button('上一页',()=>move(-1)),next=button('下一页',()=>move(1));prev.disabled=page===1;next.disabled=page===total;
+      pages.append(prev,el('span','count',page+' / '+total),next);
     }
   }
-  function filter() { page = 1; render(); }
-  input.addEventListener('input',filter);
-  year.addEventListener('change',filter);
+  for(const [node,event] of [[input,'input'],[sort,'change']])node.addEventListener(event,()=>{page=1;render();});
   render();
 }
-async function start() {
-  const manifest = await (await read(new URL('manifest.json', catalog),{cache:'no-cache'})).json();
-  if (!params.has('journal')) home(manifest);
-  else {
-    const j = manifest.journals.find(j => j.id === params.get('journal'));
-    if (!j) throw Error('未找到这本期刊。');
-    document.title = j.name + ' · CitePilot';
-    view.append(link('← 全部期刊','?','back'));
-    const articles = await loadArticles(j);
-    if (params.has('paper')) {
-      view.append(document.createTextNode('　/　'), link(j.name,path(j.id),'back'));
-      const article = articles.find(a => paperId(a) === params.get('paper'));
-      if (!article) throw Error('当前期刊库中未找到这篇文章。');
-      showPaper(j,article);
-    } else journalList(j,articles,manifest);
+async function start(){
+  const id=document.documentElement.dataset.journal;
+  let manifest, j, articles, cached=false;
+  try {
+    manifest=await (await read(new URL('manifest.json',catalog),{cache:'no-cache',signal:AbortSignal.timeout(12000)})).json();
+    j=manifest.journals.find(j=>j.id===id);
+    if(!j)throw Error('馆藏目录中尚无本刊。');
+    articles=await loadArticles(j);
+  }catch(error){
+    if(catalog.origin===location.origin)throw error;
+    const saved=await (await read('collection.json')).json();
+    manifest=saved; j=saved.journal; articles=j.articles; cached=true;
   }
-  statusBox.textContent = '';
+  if(params.has('paper')){
+    view.append(link('← '+j.name+' 文献馆','./','back'));
+    const a=articles.find(a=>paperId(a)===params.get('paper'));if(!a)throw Error('当前馆藏中未找到这篇文章。');
+    showPaper(j,a);document.title=a.title+' · '+j.name;
+  }else journalList(j,articles,manifest);
+  statusBox.textContent=cached?'正在浏览本刊保存的馆藏版本（'+manifest.published_at.slice(0,10)+'）。':'';
 }
-start().catch(e => {
-  statusBox.replaceChildren(document.createTextNode(e.message + '　'),button('重新加载',() => location.reload()),document.createTextNode('　'),link('全部期刊','?'));
-});
+start().catch(e=>statusBox.replaceChildren(document.createTextNode('暂时无法读取馆藏。'+e.message+'　'),button('重试',()=>location.reload()),link('本刊首页','./')));
 
