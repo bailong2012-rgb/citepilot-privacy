@@ -99,8 +99,12 @@ function journalList(journal, articles, manifest) {
     const item=el('span','');item.append(el('b','',value),document.createTextNode(' '+label));facts.append(item);
   }
   title.append(facts,el('p','issue-date','馆藏更新　'+manifest.published_at.slice(0,10)));
-  const figure=el('figure','plate'),image=el('img');image.src='plate.webp';image.alt='本刊栏目科学插画';image.width=480;image.height=270;
-  figure.append(image,el('figcaption','','栏目插画'));heading.append(title,figure);
+  if (journal.id === 'exploration' && typeof explorationCoverHero === 'function') {
+    explorationCoverHero(heading,title);
+  } else {
+    const figure=el('figure','plate'),image=el('img');image.src='plate.webp';image.alt='本刊栏目科学插画';image.width=480;image.height=270;
+    figure.append(image,el('figcaption','','栏目插画'));heading.append(title,figure);
+  }
   view.append(heading);
   const layout = el('div','layout'), left=el('aside','left'), center=el('section','center'), right=el('aside','right');
   layout.append(left,center,right); view.append(layout);
