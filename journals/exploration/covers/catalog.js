@@ -7,7 +7,41 @@ const coverArchive = [
     "title": "Harnessing Extracellular Vesicles for Precision Diagnostics and Infectious Disease Management: Integrating Host‐ and Pathogen‐Derived Cues",
     "doi": "10.1002/exp2.70234",
     "coverDoi": "10.1002/exp2.70246",
-    "kind": "正封面"
+    "kind": "正封面",
+    "image": "covers/sc-d522.webp",
+    "source": "https://scimage.cn/work/d52277ca-f29b-40f2-ac54-745ce247693a",
+    "credit": "ScientificImage 静远嘲风 · 封面设计",
+    "authors": "Ming Zhou, Yongchun Pan, Bo Ning, Christopher J. Lyon, Yang Liu, Tony Hu"
+  },
+  {
+    "volume": 6,
+    "issue": 5,
+    "year": 2026,
+    "id": "6-5-inside-front-cover",
+    "kind": "内封面",
+    "title": "A High‐Efficiency Yet Sustainable Fresh‐Keeping Strategy Inspired by Calyx of Physalis peruviana",
+    "doi": "10.1002/exp.20250786",
+    "coverDoi": "10.1002/exp2.70240"
+  },
+  {
+    "volume": 6,
+    "issue": 5,
+    "year": 2026,
+    "id": "6-5-inside-back-cover",
+    "kind": "内封底",
+    "title": "Reversal of Chronic Stress‐Induced Inflammaging by Bazi Bushen Formula Through AMPK‐Sirtuins Axis Activation and Myeloid Reset",
+    "doi": "10.1002/exp2.70235",
+    "coverDoi": "10.1002/exp2.70241"
+  },
+  {
+    "volume": 6,
+    "issue": 5,
+    "year": 2026,
+    "id": "6-5-back-cover",
+    "kind": "封底",
+    "title": "Revolutionizing Healthcare With Paper‐Based Nucleic Acid Testing",
+    "doi": "10.1002/exp.20240128",
+    "coverDoi": "10.1002/exp2.70242"
   },
   {
     "id": "6-4",
@@ -18,6 +52,36 @@ const coverArchive = [
     "doi": "10.1002/exp2.70207",
     "coverDoi": "10.1002/exp2.70215",
     "kind": "正封面"
+  },
+  {
+    "volume": 6,
+    "issue": 4,
+    "year": 2026,
+    "id": "6-4-inside-front-cover",
+    "kind": "内封面",
+    "title": "Sustained‐Release Ulcer‐Protective Microarray Patch With Dihydrocapsaicin for Diabetic Wound Regeneration",
+    "doi": "10.1002/exp.20250129",
+    "coverDoi": "10.1002/exp2.70216"
+  },
+  {
+    "volume": 6,
+    "issue": 4,
+    "year": 2026,
+    "id": "6-4-inside-back-cover",
+    "kind": "内封底",
+    "title": "Customizing 3D Hierarchically Macroporous Covalent Organic Framework Superstructures for Improved Biosensing Interface in Highly‐Sensitive Electrochemical Biosensors",
+    "doi": "10.1002/exp2.70141",
+    "coverDoi": "10.1002/exp2.70217"
+  },
+  {
+    "volume": 6,
+    "issue": 4,
+    "year": 2026,
+    "id": "6-4-back-cover",
+    "kind": "封底",
+    "title": "Photodynamic Biomimetic Nanoparticles Accelerate Tumor Vascular Normalization Initiation",
+    "doi": "10.1002/exp.20240333",
+    "coverDoi": "10.1002/exp2.70218"
   },
   {
     "id": "6-3",
@@ -34,6 +98,36 @@ const coverArchive = [
     "kind": "正封面"
   },
   {
+    "volume": 6,
+    "issue": 3,
+    "year": 2026,
+    "id": "6-3-inside-front-cover",
+    "kind": "内封面",
+    "title": "Sulfur‐Rich Sustainable Copolymers for Enhancing Redox Kinetics and Alleviating Cathode Passivation in Lithium‐Sulfur Batteries",
+    "doi": "10.1002/exp.20240447",
+    "coverDoi": "10.1002/exp2.70199"
+  },
+  {
+    "volume": 6,
+    "issue": 3,
+    "year": 2026,
+    "id": "6-3-inside-back-cover",
+    "kind": "内封底",
+    "title": "Cuproptosis‐Related Genes in Immune Infiltration and Diagnosis in Hepatitis B Virus‐Related Acute Liver Failure",
+    "doi": "10.1002/exp.20240267",
+    "coverDoi": "10.1002/exp2.70200"
+  },
+  {
+    "volume": 6,
+    "issue": 3,
+    "year": 2026,
+    "id": "6-3-back-cover",
+    "kind": "封底",
+    "title": "Smart Nanodelivery Systems for Immunometabolic Modulation in Osteoarthritis",
+    "doi": "10.1002/exp2.70185",
+    "coverDoi": "10.1002/exp2.70201"
+  },
+  {
     "id": "6-2",
     "year": 2026,
     "volume": 6,
@@ -46,6 +140,36 @@ const coverArchive = [
     "credit": "Exploration · 高等教育出版社期刊平台",
     "authors": "Yang Liu, Xue Xia, Yingfang Chen, Haoying Yang, Xiaochen Chen, Lei Cai, Bingyang Shi",
     "kind": "正封面"
+  },
+  {
+    "volume": 6,
+    "issue": 2,
+    "year": 2026,
+    "id": "6-2-inside-front-cover",
+    "kind": "内封面",
+    "title": "Bacterial Biohybrids With Dual Magnet and Hypoxia Tropism for Ferroptosis Activation in Deep Tumor Regions",
+    "doi": "10.1002/exp.20240287",
+    "coverDoi": "10.1002/exp2.70168"
+  },
+  {
+    "volume": 6,
+    "issue": 2,
+    "year": 2026,
+    "id": "6-2-inside-back-cover",
+    "kind": "内封底",
+    "title": "Collaborative Optimization of Electromagnetic Interference Shielding, Adaptive Multi‐Color, and Thermal Camouflage of Basalt Fibers by Temperature‐Induced Gradient Structure Control",
+    "doi": "10.1002/exp2.70135",
+    "coverDoi": "10.1002/exp2.70163"
+  },
+  {
+    "volume": 6,
+    "issue": 2,
+    "year": 2026,
+    "id": "6-2-back-cover",
+    "kind": "封底",
+    "title": "Microengineering the Liver: Strategies for Constructing Functional Liver‐on‐a‐Chip Devices",
+    "doi": "10.1002/exp2.70137",
+    "coverDoi": "10.1002/exp2.70167"
   },
   {
     "id": "6-1",
@@ -62,6 +186,36 @@ const coverArchive = [
     "kind": "正封面"
   },
   {
+    "volume": 6,
+    "issue": 1,
+    "year": 2026,
+    "id": "6-1-inside-front-cover",
+    "kind": "内封面",
+    "title": "Cholesterol Metabolism Regulated Nanoliposome Ameliorates Chemo/Photothermal Therapy Reversing CD8 + T Cell Exhaustion",
+    "doi": "10.1002/exp.20240123",
+    "coverDoi": "10.1002/exp2.70149"
+  },
+  {
+    "volume": 6,
+    "issue": 1,
+    "year": 2026,
+    "id": "6-1-inside-back-cover",
+    "kind": "内封底",
+    "title": "Unlocking the Potential of Carbon Nitride (C x N y ) Electrocatalysts in Hydrogen Evolution, Oxygen Evolution and Overall Water Splitting",
+    "doi": "10.1002/exp.20240008",
+    "coverDoi": "10.1002/exp2.70150"
+  },
+  {
+    "volume": 6,
+    "issue": 1,
+    "year": 2026,
+    "id": "6-1-back-cover",
+    "kind": "封底",
+    "title": "EGR1 Nuclear Condensates Promote Renal Cyst Development in Polycystic Kidney Disease",
+    "doi": "10.1002/exp.20240285",
+    "coverDoi": "10.1002/exp2.70148"
+  },
+  {
     "id": "5-6",
     "year": 2025,
     "volume": 5,
@@ -72,6 +226,16 @@ const coverArchive = [
     "kind": "正封面"
   },
   {
+    "volume": 5,
+    "issue": 6,
+    "year": 2025,
+    "id": "5-6-back-cover",
+    "kind": "封底",
+    "title": "Personalized Cancer Immunotherapy Boosted by cGAS‐STING‐Targeted Nanovaccines in Combination With Nutrient Modulation",
+    "doi": "10.1002/exp.20240183",
+    "coverDoi": "10.1002/exp2.70109"
+  },
+  {
     "id": "5-5",
     "year": 2025,
     "volume": 5,
@@ -80,6 +244,16 @@ const coverArchive = [
     "doi": "10.1002/exp.20240137",
     "coverDoi": "10.1002/exp.70095",
     "kind": "正封面"
+  },
+  {
+    "volume": 5,
+    "issue": 5,
+    "year": 2025,
+    "id": "5-5-back-cover",
+    "kind": "封底",
+    "title": "D‐Mannose Alleviates Type 2 Diabetes and Rescues Multi‐Organ Deteriorations by Controlling Release of Pathological Extracellular Vesicles",
+    "doi": "10.1002/exp.20240133",
+    "coverDoi": "10.1002/exp.70094"
   },
   {
     "id": "5-4",
@@ -109,6 +283,16 @@ const coverArchive = [
     "volume": 5,
     "issue": 4,
     "year": 2025,
+    "id": "5-4-inside-back-cover",
+    "kind": "内封底",
+    "title": "Deciphering the Potential Causal and Prognostic Relationships Between Gut Microbiota and Brain Tumors: Insights from Genetics Analysis and Machine Learning",
+    "doi": "10.1002/exp.20240087",
+    "coverDoi": "10.1002/exp.70078"
+  },
+  {
+    "volume": 5,
+    "issue": 4,
+    "year": 2025,
     "id": "5-4-back-cover",
     "coverDoi": "10.1002/exp.70080",
     "doi": "10.1002/exp.20240363",
@@ -130,6 +314,36 @@ const coverArchive = [
     "kind": "正封面"
   },
   {
+    "volume": 5,
+    "issue": 3,
+    "year": 2025,
+    "id": "5-3-inside-front-cover",
+    "kind": "内封面",
+    "title": "Understanding the Engineering Tactics to Achieve the Stabilized Anode in Next‐Generation Zn‐Air Batteries",
+    "doi": "10.1002/exp.20240054",
+    "coverDoi": "10.1002/exp.70060"
+  },
+  {
+    "volume": 5,
+    "issue": 3,
+    "year": 2025,
+    "id": "5-3-inside-back-cover",
+    "kind": "内封底",
+    "title": "Applications of Lignin‐Dervied Carbon Quantum Dots: Current Status and Challenges",
+    "doi": "10.1002/exp.70039",
+    "coverDoi": "10.1002/exp.70062"
+  },
+  {
+    "volume": 5,
+    "issue": 3,
+    "year": 2025,
+    "id": "5-3-back-cover",
+    "kind": "封底",
+    "title": "Engineered Exosome‐Based Senolytic Therapy Alleviates Stroke by Targeting p21+CD86+ Microglia",
+    "doi": "10.1002/exp.20240349",
+    "coverDoi": "10.1002/exp.70059"
+  },
+  {
     "id": "5-2",
     "year": 2025,
     "volume": 5,
@@ -138,6 +352,16 @@ const coverArchive = [
     "doi": "10.1002/exp.70004",
     "coverDoi": "10.1002/exp.70038",
     "kind": "正封面"
+  },
+  {
+    "volume": 5,
+    "issue": 2,
+    "year": 2025,
+    "id": "5-2-inside-front-cover",
+    "kind": "内封面",
+    "title": "Elastic Nanoparticle‐Reinforced, Conductive Structural Color Hydrogel With Super Stretchability, Self‐Adhesion, Self‐Healing as Electrical/Optical Dual‐Responsive Visual Electronic Skins",
+    "doi": "10.1002/exp.70008",
+    "coverDoi": "10.1002/exp.70035"
   },
   {
     "volume": 5,
@@ -154,6 +378,16 @@ const coverArchive = [
     "authors": "Xiao Yang, Xiankun Cao, Xin Wang, Jiadong Guo, Yangzi Yang, Liqiang Lu, Pu Zhang, Huan Yang, Kewei Rong, Tangjun Zhou, Yongqiang Hao, Jie Zhao, Jingke Fu, Kai Zhang"
   },
   {
+    "volume": 5,
+    "issue": 2,
+    "year": 2025,
+    "id": "5-2-back-cover",
+    "kind": "封底",
+    "title": "Engineered brain‐targeting exosome for reprogramming immunosuppressive microenvironment of glioblastoma",
+    "doi": "10.1002/exp.20240039",
+    "coverDoi": "10.1002/exp.70037"
+  },
+  {
     "id": "5-1",
     "year": 2025,
     "volume": 5,
@@ -162,6 +396,16 @@ const coverArchive = [
     "doi": "10.1002/exp.20230089",
     "coverDoi": "10.1002/exp.70013",
     "kind": "正封面"
+  },
+  {
+    "volume": 5,
+    "issue": 1,
+    "year": 2025,
+    "id": "5-1-back-cover",
+    "kind": "封底",
+    "title": "Direct synthesis of high quantum yield lead‐free CsCu2I3 powder in water and its application in yellow LED",
+    "doi": "10.1002/exp.20240004",
+    "coverDoi": "10.1002/exp.70014"
   },
   {
     "id": "4-6",
@@ -174,6 +418,16 @@ const coverArchive = [
     "kind": "正封面"
   },
   {
+    "volume": 4,
+    "issue": 6,
+    "year": 2024,
+    "id": "4-6-back-cover",
+    "kind": "封底",
+    "title": "High‐yield upcycling of feather wastes into solid‐state ultra‐long phosphorescence carbon dots for advanced anticounterfeiting and information encryption",
+    "doi": "10.1002/exp.20230166",
+    "coverDoi": "10.1002/exp.20240602"
+  },
+  {
     "id": "4-5",
     "year": 2024,
     "volume": 4,
@@ -182,6 +436,36 @@ const coverArchive = [
     "doi": "10.1002/exp.20230146",
     "coverDoi": "10.1002/exp.20240501",
     "kind": "正封面"
+  },
+  {
+    "volume": 4,
+    "issue": 5,
+    "year": 2024,
+    "id": "4-5-inside-front-cover",
+    "kind": "内封面",
+    "title": "Conducting polymer hydrogels based on supramolecular strategies for wearable sensors",
+    "doi": "10.1002/exp.20220167",
+    "coverDoi": "10.1002/exp.20240502"
+  },
+  {
+    "volume": 4,
+    "issue": 5,
+    "year": 2024,
+    "id": "4-5-inside-back-cover",
+    "kind": "内封底",
+    "title": "Impact of diabetes mellitus on tuberculosis prevention, diagnosis, and treatment from an immunologic perspective",
+    "doi": "10.1002/exp.20230138",
+    "coverDoi": "10.1002/exp.20240503"
+  },
+  {
+    "volume": 4,
+    "issue": 5,
+    "year": 2024,
+    "id": "4-5-back-cover",
+    "kind": "封底",
+    "title": "Detection of biological loads in sewage using the automated robot‐driven photoelectrochemical biosensing platform",
+    "doi": "10.1002/exp.20230128",
+    "coverDoi": "10.1002/exp.20240504"
   },
   {
     "id": "4-4",
@@ -194,6 +478,36 @@ const coverArchive = [
     "kind": "正封面"
   },
   {
+    "volume": 4,
+    "issue": 4,
+    "year": 2024,
+    "id": "4-4-inside-front-cover",
+    "kind": "内封面",
+    "title": "Recent advances in mitochondria‐targeting theranostic agents",
+    "doi": "10.1002/exp.20230063",
+    "coverDoi": "10.1002/exp.20240402"
+  },
+  {
+    "volume": 4,
+    "issue": 4,
+    "year": 2024,
+    "id": "4-4-inside-back-cover",
+    "kind": "内封底",
+    "title": "Cornea‐SELEX for aptamers targeting the surface of eyes and liposomal drug delivery",
+    "doi": "10.1002/exp.20230008",
+    "coverDoi": "10.1002/exp.20240403"
+  },
+  {
+    "volume": 4,
+    "issue": 4,
+    "year": 2024,
+    "id": "4-4-back-cover",
+    "kind": "封底",
+    "title": "Unveiling the importance of the interface in nanocomposite cathodes for proton‐conducting solid oxide fuel cells",
+    "doi": "10.1002/exp.20230082",
+    "coverDoi": "10.1002/exp.20240404"
+  },
+  {
     "id": "4-3",
     "year": 2024,
     "volume": 4,
@@ -204,6 +518,16 @@ const coverArchive = [
     "kind": "正封面"
   },
   {
+    "volume": 4,
+    "issue": 3,
+    "year": 2024,
+    "id": "4-3-back-cover",
+    "kind": "封底",
+    "title": "Ion cocktail therapy for myocardial infarction by synergistic regulation of both structural and electrical remodeling",
+    "doi": "10.1002/exp.20230067",
+    "coverDoi": "10.1002/exp.20240302"
+  },
+  {
     "id": "4-2",
     "year": 2024,
     "volume": 4,
@@ -212,6 +536,26 @@ const coverArchive = [
     "doi": "10.1002/exp.20230104",
     "coverDoi": "10.1002/exp.20240201",
     "kind": "正封面"
+  },
+  {
+    "volume": 4,
+    "issue": 2,
+    "year": 2024,
+    "id": "4-2-inside-front-cover",
+    "kind": "内封面",
+    "title": "Cerebrospinal fluid efflux through dynamic paracellular pores on venules as a missing piece of the brain drainage system",
+    "doi": "10.1002/exp.20230029",
+    "coverDoi": "10.1002/exp.20240202"
+  },
+  {
+    "volume": 4,
+    "issue": 2,
+    "year": 2024,
+    "id": "4-2-inside-back-cover",
+    "kind": "内封底",
+    "title": "Scalability of nanopore osmotic energy conversion",
+    "doi": "10.1002/exp.20220110",
+    "coverDoi": "10.1002/exp.20240203"
   },
   {
     "volume": 4,
@@ -242,6 +586,36 @@ const coverArchive = [
     "kind": "正封面"
   },
   {
+    "volume": 4,
+    "issue": 1,
+    "year": 2024,
+    "id": "4-1-inside-front-cover",
+    "kind": "内封面",
+    "title": "Recent advances in battery characterization using in situ XAFS, SAXS, XRD, and their combining techniques: From single scale to multiscale structure detection",
+    "doi": "10.1002/exp.20230056",
+    "coverDoi": "10.1002/exp.20240102"
+  },
+  {
+    "volume": 4,
+    "issue": 1,
+    "year": 2024,
+    "id": "4-1-inside-back-cover",
+    "kind": "内封底",
+    "title": "Understanding the improvement mechanism of plasma etching treatment on oxygen reduction reaction catalysts",
+    "doi": "10.1002/exp.20230034",
+    "coverDoi": "10.1002/exp.20240103"
+  },
+  {
+    "volume": 4,
+    "issue": 1,
+    "year": 2024,
+    "id": "4-1-back-cover",
+    "kind": "封底",
+    "title": "Deep‐learning enabled smart insole system aiming for multifunctional foot‐healthcare applications",
+    "doi": "10.1002/exp.20230109",
+    "coverDoi": "10.1002/exp.20240104"
+  },
+  {
     "id": "3-6",
     "year": 2023,
     "volume": 3,
@@ -250,6 +624,40 @@ const coverArchive = [
     "doi": "10.1002/exp.20230061",
     "coverDoi": "10.1002/exp.20230601",
     "kind": "正封面"
+  },
+  {
+    "volume": 3,
+    "issue": 6,
+    "year": 2023,
+    "id": "3-6-inside-front-cover",
+    "kind": "内封面",
+    "title": "Surface engineering Salmonella with pH‐responsive polyserotonin and self‐activated DNAzyme for better microbial therapy of tumor",
+    "doi": "10.1002/exp.20230017",
+    "coverDoi": "10.1002/exp.20230602"
+  },
+  {
+    "volume": 3,
+    "issue": 6,
+    "year": 2023,
+    "id": "3-6-inside-back-cover",
+    "title": "Molecular imaging of tumour‐associated pathological biomarkers with smart nanoprobe: From “Seeing” to “Measuring”",
+    "doi": "10.1002/exp.20230070",
+    "coverDoi": "10.1002/exp.20230603",
+    "kind": "内封底",
+    "image": "covers/sc-e89f.webp",
+    "source": "https://scimage.cn/work/e89fb33d-786e-4773-8530-a24384f955cc",
+    "credit": "ScientificImage 静远嘲风 · 封面设计",
+    "authors": "Peisen Zhang, Wenyue Li, Chuang Liu, Feng Qin, Yijie Lu, Meng Qin, Yi Hou"
+  },
+  {
+    "volume": 3,
+    "issue": 6,
+    "year": 2023,
+    "id": "3-6-back-cover",
+    "kind": "封底",
+    "title": "Early monitoring‐to‐warning Internet of Things system for emerging infectious diseases via networking of light‐triggered point‐of‐care testing devices",
+    "doi": "10.1002/exp.20230028",
+    "coverDoi": "10.1002/exp.20230604"
   },
   {
     "id": "3-5",
@@ -262,6 +670,36 @@ const coverArchive = [
     "kind": "正封面"
   },
   {
+    "volume": 3,
+    "issue": 5,
+    "year": 2023,
+    "id": "3-5-inside-front-cover",
+    "kind": "内封面",
+    "title": "Designing advanced S‐scheme CdS QDs/La‐Bi 2 WO 6 photocatalysts for efficient degradation of RhB",
+    "doi": "10.1002/exp.20230050",
+    "coverDoi": "10.1002/exp.20230502"
+  },
+  {
+    "volume": 3,
+    "issue": 5,
+    "year": 2023,
+    "id": "3-5-inside-back-cover",
+    "kind": "内封底",
+    "title": "Small‐molecule nanoprodrug with high drug loading and EGFR, PI3K/AKT dual‐inhibiting properties for bladder cancer treatment",
+    "doi": "10.1002/exp.20220141",
+    "coverDoi": "10.1002/exp.20230503"
+  },
+  {
+    "volume": 3,
+    "issue": 5,
+    "year": 2023,
+    "id": "3-5-back-cover",
+    "kind": "封底",
+    "title": "The potential role of synovial cells in the progression and treatment of osteoarthritis",
+    "doi": "10.1002/exp.20220132",
+    "coverDoi": "10.1002/exp.20230504"
+  },
+  {
     "id": "3-4",
     "year": 2023,
     "volume": 3,
@@ -270,6 +708,36 @@ const coverArchive = [
     "doi": "10.1002/exp.20220149",
     "coverDoi": "10.1002/exp.20210501",
     "kind": "正封面"
+  },
+  {
+    "volume": 3,
+    "issue": 4,
+    "year": 2023,
+    "id": "3-4-inside-front-cover",
+    "kind": "内封面",
+    "title": "Recent advances in enzymatic biofuel cells enabled by innovative materials and techniques",
+    "doi": "10.1002/exp.20220145",
+    "coverDoi": "10.1002/exp.20210502"
+  },
+  {
+    "volume": 3,
+    "issue": 4,
+    "year": 2023,
+    "id": "3-4-inside-back-cover",
+    "kind": "内封底",
+    "title": "Biomembrane force probe (BFP): Design, advancements, and recent applications to live‐cell mechanobiology",
+    "doi": "10.1002/exp.20230004",
+    "coverDoi": "10.1002/exp.20210503"
+  },
+  {
+    "volume": 3,
+    "issue": 4,
+    "year": 2023,
+    "id": "3-4-back-cover",
+    "kind": "封底",
+    "title": "Recent advances of cellular stimulation with triboelectric nanogenerators",
+    "doi": "10.1002/exp.20220090",
+    "coverDoi": "10.1002/exp.20210504"
   },
   {
     "id": "3-3",
@@ -282,6 +750,36 @@ const coverArchive = [
     "kind": "正封面"
   },
   {
+    "volume": 3,
+    "issue": 3,
+    "year": 2023,
+    "id": "3-3-inside-front-cover",
+    "kind": "内封面",
+    "title": "Mesoporous silica/organosilica nanoparticles for cancer immunotherapy",
+    "doi": "10.1002/exp.20220086",
+    "coverDoi": "10.1002/exp.20210482"
+  },
+  {
+    "volume": 3,
+    "issue": 3,
+    "year": 2023,
+    "id": "3-3-inside-back-cover",
+    "kind": "内封底",
+    "title": "One‐dimensional carbon based nanoreactor fabrication by electrospinning for sustainable catalysis",
+    "doi": "10.1002/exp.20220164",
+    "coverDoi": "10.1002/exp.20210483"
+  },
+  {
+    "volume": 3,
+    "issue": 3,
+    "year": 2023,
+    "id": "3-3-back-cover",
+    "kind": "封底",
+    "title": "Ultralow‐power in‐memory computing based on ferroelectric memcapacitor network",
+    "doi": "10.1002/exp.20220126",
+    "coverDoi": "10.1002/exp.20210484"
+  },
+  {
     "id": "3-2",
     "year": 2023,
     "volume": 3,
@@ -290,6 +788,36 @@ const coverArchive = [
     "doi": "10.1002/exp.20210105",
     "coverDoi": "10.1002/exp.20210471",
     "kind": "正封面"
+  },
+  {
+    "volume": 3,
+    "issue": 2,
+    "year": 2023,
+    "id": "3-2-inside-front-cover",
+    "kind": "内封面",
+    "title": "Unraveling mitochondria‐targeting reactive oxygen species modulation and their implementations in cancer therapy by nanomaterials",
+    "doi": "10.1002/exp.20220115",
+    "coverDoi": "10.1002/exp.20210472"
+  },
+  {
+    "volume": 3,
+    "issue": 2,
+    "year": 2023,
+    "id": "3-2-inside-back-cover",
+    "kind": "内封底",
+    "title": "Tracking tumor heterogeneity and progression with near‐infrared II fluorophores",
+    "doi": "10.1002/exp.20220011",
+    "coverDoi": "10.1002/exp.20210473"
+  },
+  {
+    "volume": 3,
+    "issue": 2,
+    "year": 2023,
+    "id": "3-2-back-cover",
+    "kind": "封底",
+    "title": "Mobile mechanical signal generator for macrophage polarization",
+    "doi": "10.1002/exp.20220147",
+    "coverDoi": "10.1002/exp.20210474"
   },
   {
     "id": "3-1",
@@ -302,6 +830,16 @@ const coverArchive = [
     "kind": "正封面"
   },
   {
+    "volume": 3,
+    "issue": 1,
+    "year": 2023,
+    "id": "3-1-back-cover",
+    "kind": "封底",
+    "title": "Molten salt electro‐preparation of graphitic carbons",
+    "doi": "10.1002/exp.20210186",
+    "coverDoi": "10.1002/exp.20210372"
+  },
+  {
     "id": "2-6",
     "year": 2022,
     "volume": 2,
@@ -310,6 +848,16 @@ const coverArchive = [
     "doi": "10.1002/exp.20220065",
     "coverDoi": "10.1002/exp.20210361",
     "kind": "正封面"
+  },
+  {
+    "volume": 2,
+    "issue": 6,
+    "year": 2022,
+    "id": "2-6-back-cover",
+    "kind": "封底",
+    "title": "Atomic cerium modulated palladium nanoclusters exsolved ferrite catalysts for lean methane conversion",
+    "doi": "10.1002/exp.20220060",
+    "coverDoi": "10.1002/exp.20210362"
   },
   {
     "id": "2-5",
@@ -326,6 +874,16 @@ const coverArchive = [
     "authors": "Hao‐Ran Jia, Ya‐Xuan Zhu, Yi Liu, Yuxin Guo, Sayed Mir Sayed, Xiao‐Yu Zhu, Xiaotong Cheng, Fu‐Gen Wu"
   },
   {
+    "volume": 2,
+    "issue": 5,
+    "year": 2022,
+    "id": "2-5-back-cover",
+    "kind": "封底",
+    "title": "Nucleus‐specific RNAi nanoplatform for targeted regulation of nuclear lncRNA function and effective cancer therapy",
+    "doi": "10.1002/exp.20220013",
+    "coverDoi": "10.1002/exp.20210352"
+  },
+  {
     "id": "2-4",
     "year": 2022,
     "volume": 2,
@@ -333,7 +891,25 @@ const coverArchive = [
     "title": "MXene based nanocomposite films",
     "doi": "10.1002/exp.20220049",
     "coverDoi": "10.1002/exp.20210347",
-    "kind": "正封面"
+    "kind": "正封面",
+    "image": "covers/sc-5a9c.webp",
+    "source": "https://scimage.cn/work/5a9c630f-c894-460c-a665-cd75c20ff14d",
+    "credit": "ScientificImage 静远嘲风 · 封面设计",
+    "authors": "Lei Li,Qunfeng Cheng"
+  },
+  {
+    "volume": 2,
+    "issue": 4,
+    "year": 2022,
+    "id": "2-4-back-cover",
+    "title": "Brain co‐delivery of first‐line chemotherapy drug and epigenetic bromodomain inhibitor for multidimensional enhanced synergistic glioblastoma therapy",
+    "doi": "10.1002/exp.20210274",
+    "coverDoi": "10.1002/exp.20210348",
+    "kind": "封底",
+    "image": "covers/sc-5bb2.webp",
+    "source": "https://scimage.cn/work/5bb2b2fc-952e-499a-b77c-bd148700e80a",
+    "credit": "ScientificImage 静远嘲风 · 封面设计",
+    "authors": "Yanjie Liu, Wendie Wang, Dongya Zhang, Yajing Sun, Fangzhou Li, Meng Zheng, David B. Lovejoy, Yan Zou, Bingyang Shi"
   },
   {
     "id": "2-3",
@@ -346,6 +922,36 @@ const coverArchive = [
     "kind": "正封面"
   },
   {
+    "volume": 2,
+    "issue": 3,
+    "year": 2022,
+    "id": "2-3-inside-front-cover",
+    "kind": "内封面",
+    "title": "Neural tissue engineering: From bioactive scaffolds and in situ monitoring to regeneration",
+    "doi": "10.1002/exp.20210035",
+    "coverDoi": "10.1002/exp.20210343"
+  },
+  {
+    "volume": 2,
+    "issue": 3,
+    "year": 2022,
+    "id": "2-3-inside-back-cover",
+    "kind": "内封底",
+    "title": "Aggregation‐induced emission luminogens for augmented photosynthesis",
+    "doi": "10.1002/exp.20210053",
+    "coverDoi": "10.1002/exp.20210344"
+  },
+  {
+    "volume": 2,
+    "issue": 3,
+    "year": 2022,
+    "id": "2-3-back-cover",
+    "kind": "封底",
+    "title": "Harnessing anti‐tumor and tumor‐tropism functions of macrophages via nanotechnology for tumor immunotherapy",
+    "doi": "10.1002/exp.20210166",
+    "coverDoi": "10.1002/exp.20210345"
+  },
+  {
     "id": "2-2",
     "year": 2022,
     "volume": 2,
@@ -354,6 +960,16 @@ const coverArchive = [
     "doi": "10.1002/exp.20210172",
     "coverDoi": "10.1002/exp.20210338",
     "kind": "正封面"
+  },
+  {
+    "volume": 2,
+    "issue": 2,
+    "year": 2022,
+    "id": "2-2-back-cover",
+    "kind": "封底",
+    "title": "Electrolyte formulation strategies for potassium‐based batteries",
+    "doi": "10.1002/exp.20210239",
+    "coverDoi": "10.1002/exp.20210339"
   },
   {
     "id": "2-1",
@@ -366,6 +982,36 @@ const coverArchive = [
     "kind": "正封面"
   },
   {
+    "volume": 2,
+    "issue": 1,
+    "year": 2022,
+    "id": "2-1-inside-front-cover",
+    "kind": "内封面",
+    "title": "Highly branched amylopectin binder for sulfur cathodes with enhanced performance and longevity",
+    "doi": "10.1002/exp.20210131",
+    "coverDoi": "10.1002/exp.20210334"
+  },
+  {
+    "volume": 2,
+    "issue": 1,
+    "year": 2022,
+    "id": "2-1-inside-back-cover",
+    "kind": "内封底",
+    "title": "Exploration of nanozymes in viral diagnosis and therapy",
+    "doi": "10.1002/exp.20210086",
+    "coverDoi": "10.1002/exp.20210335"
+  },
+  {
+    "volume": 2,
+    "issue": 1,
+    "year": 2022,
+    "id": "2-1-back-cover",
+    "kind": "封底",
+    "title": "Recapitulating dynamic ECM ligand presentation at biomaterial interfaces: Molecular strategies and biomedical prospects",
+    "doi": "10.1002/exp.20210093",
+    "coverDoi": "10.1002/exp.20210336"
+  },
+  {
     "id": "1-3",
     "year": 2021,
     "volume": 1,
@@ -376,6 +1022,36 @@ const coverArchive = [
     "kind": "正封面"
   },
   {
+    "volume": 1,
+    "issue": 3,
+    "year": 2021,
+    "id": "1-3-inside-front-cover",
+    "kind": "内封面",
+    "title": "Ultrasound‐controlled drug release and drug activation for cancer therapy",
+    "doi": "10.1002/exp.20210023",
+    "coverDoi": "10.1002/exp.20210329"
+  },
+  {
+    "volume": 1,
+    "issue": 3,
+    "year": 2021,
+    "id": "1-3-inside-back-cover",
+    "kind": "内封底",
+    "title": "Hydrogen production coupled with water and organic oxidation based on layered double hydroxides",
+    "doi": "10.1002/exp.20210050",
+    "coverDoi": "10.1002/exp.20210330"
+  },
+  {
+    "volume": 1,
+    "issue": 3,
+    "year": 2021,
+    "id": "1-3-back-cover",
+    "kind": "封底",
+    "title": "Nanoscale electrodeposition: Dimension control and 3D conformality",
+    "doi": "10.1002/exp.20210012",
+    "coverDoi": "10.1002/exp.20210331"
+  },
+  {
     "id": "1-2",
     "year": 2021,
     "volume": 1,
@@ -384,6 +1060,36 @@ const coverArchive = [
     "doi": "10.1002/exp.20210011",
     "coverDoi": "10.1002/exp.20210320",
     "kind": "正封面"
+  },
+  {
+    "id": "1-2-inside-front-cover",
+    "volume": 1,
+    "issue": 2,
+    "year": 2021,
+    "coverDoi": "10.1002/exp.20210321",
+    "doi": "10.1002/exp.20210010",
+    "title": "Manganese carbonate nanoparticles‐mediated mitochondrial dysfunction for enhanced sonodynamic therapy",
+    "kind": "内封面"
+  },
+  {
+    "id": "1-2-inside-back-cover",
+    "volume": 1,
+    "issue": 2,
+    "year": 2021,
+    "coverDoi": "10.1002/exp.20210322",
+    "doi": "10.1002/exp.20210009",
+    "title": "Dynamically switchable magnetic resonance imaging contrast agents",
+    "kind": "内封底"
+  },
+  {
+    "id": "1-2-back-cover",
+    "volume": 1,
+    "issue": 2,
+    "year": 2021,
+    "coverDoi": "10.1002/exp.20210323",
+    "doi": "10.1002/exp.20210051",
+    "title": "The impact of the hypoxia‐VEGF‐vascular permeability on COVID‐19‐infected patients",
+    "kind": "封底"
   },
   {
     "id": "1-1",
@@ -398,5 +1104,15 @@ const coverArchive = [
     "credit": "河南大学 · 创刊报道",
     "authors": "Xue Xia, Bingyang Shi, Lei Wang, Yang Liu, Yan Zou, Yun Zhou, Yu Chen, Meng Zheng, Yingfang Zhu, Jingjing Duan, Siyi Guo, Ho Won Jang, Yuchen Miao, Kelong Fan, Feng Bai, Wei Tao, Yong Zhao, Qingyu Yan, Gang Cheng, Huiyu Liu, Yan Jiao, Shanhu Liu, Yuanyu Huang, Daishun Ling, Wenyi Kang, Xue Xue, Daxiang Cui, Yongwei Huang, Zongqiang Cui, Xun Sun, Zhiyong Qian, Zhen Gu, Gang Han, Zhimou Yang, David Tai Leong, Aiguo Wu, Gang Liu, Xiaogang Qu, Youqing Shen, Qiangbin Wang, Gregory V. Lowry, Ertao Wang, Xing‐Jie Liang, Jorge Gardea‐Torresdey, Guoping Chen, Wolfgang J. Parak, Paul S. Weiss, Lixin Zhang, Martina M. Stenzel, Chunhai Fan, Ashley I. Bush, Gaiping Zhang, Christopher P. L. Grof, Xuelu Wang, David W. Galbraith, Ben Zhong Tang, Christina E. Offler, John W. Patrick, Chun‐Peng Song",
     "kind": "正封面"
+  },
+  {
+    "volume": 1,
+    "issue": 1,
+    "year": 2021,
+    "id": "1-1-back-cover",
+    "kind": "封底",
+    "title": "Dendrimeric nanosystem consistently circumvents heterogeneous drug response and resistance in pancreatic cancer",
+    "doi": "10.1002/exp.20210003",
+    "coverDoi": "10.1002/exp.20210303"
   }
 ];

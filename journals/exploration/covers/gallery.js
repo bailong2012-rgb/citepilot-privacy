@@ -1,7 +1,7 @@
 'use strict';
 const byId = id => document.getElementById(id);
 const images = coverArchive.filter(item => item.image);
-const years = [...new Set(images.map(item => item.year))];
+const years = [...new Set(coverArchive.map(item => item.year))];
 const dialog = byId('reader');
 let selectedYear = 0, current = 0, visible = images;
 const issueText = a => a.year+' 年 · 第 '+a.volume+' 卷第 '+a.issue+' 期';
@@ -31,6 +31,7 @@ function draw() {
     }
     wall.append(group);
   }
+  for (const group of byId('references').children) group.hidden = Boolean(selectedYear && Number(group.dataset.year) !== selectedYear);
 }
 function openCover(id) {
   current=visible.findIndex(a=>a.id===id);
@@ -74,14 +75,16 @@ for(const year of [0,...years]){
 }
 const refs=byId('references');
 for(const year of [...new Set(coverArchive.map(a=>a.year))]){
-  const section=node('section');section.append(node('h3',String(year)));
+  const section=node('section');section.dataset.year = year;section.append(node('h3',String(year)));
   for(const a of coverArchive.filter(x=>x.year===year)){
     const row=node('p'),paper=node('a',a.title);
     paper.href='https://doi.org/'+a.doi;paper.target='_blank';paper.rel='noopener';
-    row.append(node('small','第 '+a.volume+' 卷 · 第 '+a.issue+' 期 · '+a.kind),paper);section.append(row);
+    const original=node('a','出版方封面 ↗','publisher-cover');
+    original.href='https://doi.org/'+a.coverDoi;original.target='_blank';original.rel='noopener';
+    row.append(node('small','第 '+a.volume+' 卷 · 第 '+a.issue+' 期 · '+a.kind),paper,original);section.append(row);
   }
   refs.append(section);
 }
-byId('summary').textContent=images.length+' 张已核对原图 · '+new Set(coverArchive.map(a=>a.volume+'-'+a.issue)).size+' 期封面论文索引';
+byId('summary').textContent=images.length+' 张已核对原图 · '+new Set(coverArchive.map(a=>a.volume+'-'+a.issue)).size+' 期 · '+coverArchive.length+' 条封面记录';
 window.addEventListener('popstate',syncLocation);draw();syncLocation();
 

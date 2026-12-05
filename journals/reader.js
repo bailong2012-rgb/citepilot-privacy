@@ -157,7 +157,9 @@ function journalList(journal, articles, manifest) {
       row.append(el('p','article-kicker',fields([subjects.get(a),a.year])));
       row.append(link(a.title,path(journal.id,paperId(a)),'paper'));
       if(a.chinese_title && a.chinese_title!==a.title) row.append(el('p','zh',a.chinese_title));
-      const sub=el('p','sub');if(a.paper_type)sub.append(el('span','pill',a.paper_type));sub.append(document.createTextNode(fields([a.authors?.slice(0,3).join(', ')])));row.append(sub);list.append(row);
+      const sub=el('p','sub');if(a.paper_type)sub.append(el('span','pill',a.paper_type));sub.append(document.createTextNode(fields([a.authors?.slice(0,3).join(', ')])));row.append(sub);
+      if (typeof explorationArticleActions === 'function') explorationArticleActions(row,a,journal);
+      list.append(row);
     }
     if(!matched.length)list.append(el('p','row muted','没有匹配文献，请调整筛选条件。'));
     pages.replaceChildren();
