@@ -88,18 +88,19 @@ function panel(parent, title) {
 function journalList(journal, articles, manifest) {
   const years = frequencies(articles, a => [String(a.year || '')]).sort((a,b)=>Number(b[0])-Number(a[0]));
   const types = frequencies(articles, a => [a.paper_type]);
-  function topics(a) {
-    const labels = a.categories || [];
-    if (journal.id === 'exploration' && labels.some(t=>/[\u3400-\u9fff]/.test(t))) return labels.filter(t=>/[\u3400-\u9fff]/.test(t));
-    return labels;
+  const subjects=subjectIndex(journal.id,articles);
+  const topicValues=a=>[subjects.get(a)];
+  const topicCounts=frequencies(articles,topicValues);
+  const heading=el('section','hero'), title=el('div','hero-copy');
+  const mast=el('h1','',journal.name+' ');mast.append(el('em','','Library'));
+  title.append(el('p','edition','期刊文献馆'),mast);
+  const facts=el('div','facts');
+  for(const [value,label] of [[articles.length.toLocaleString(),'篇馆藏文献'],[topicCounts.length,'个研究方向']]){
+    const item=el('span','');item.append(el('b','',value),document.createTextNode(' '+label));facts.append(item);
   }
-  const categories = frequencies(articles, topics);
-  const useKeywords = !categories.length || categories.every(([,n])=>n===articles.length) || journal.id==='jiefangjun-yixue-zazhi';
-  const topicValues = useKeywords ? a => a.keywords || [] : topics;
-  const topicCounts = useKeywords ? frequencies(articles,topicValues) : categories;
-  const heading = el('section','hero'), title=el('div');
-  title.append(el('h1','',journal.name),el('p','','期刊文献馆'));
-  heading.append(title,el('aside','', '馆藏更新 '+manifest.published_at.slice(0,10)));
+  title.append(facts,el('p','issue-date','馆藏更新　'+manifest.published_at.slice(0,10)));
+  const figure=el('figure','plate'),image=el('img');image.src='plate.webp';image.alt='本刊栏目科学插画';image.width=480;image.height=270;
+  figure.append(image,el('figcaption','','栏目插画'));heading.append(title,figure);
   view.append(heading);
   const layout = el('div','layout'), left=el('aside','left'), center=el('section','center'), right=el('aside','right');
   layout.append(left,center,right); view.append(layout);
@@ -119,9 +120,9 @@ function journalList(journal, articles, manifest) {
     });
     if(counts.length>limit) card.append(rest);
   }
-  facet(left,useKeywords?'高频主题关键词':'研究主题','topic',useKeywords ? topicCounts.slice(0,35) : topicCounts,7);
-  facet(left,'文章类型','type',types,5);
-  center.append(el('h2','','文献检索'));
+  facet(left,'研究方向','topic',topicCounts,10);
+  facet(right,'文章类型','type',types,5);
+  center.id='papers';center.append(el('h2','','文献目录'));
   const search=el('label','search'), input=el('input');
   input.type='search'; input.placeholder='搜索题名、作者、关键词或 DOI'; input.setAttribute('aria-label',input.placeholder);
   search.append(el('span','','⌕'),input);center.append(search);
@@ -129,9 +130,6 @@ function journalList(journal, articles, manifest) {
   sort.setAttribute('aria-label','排序');sort.add(new Option('年份从新到旧','new'));sort.add(new Option('年份从旧到新','old'));sort.add(new Option('原库顺序','source'));
   count.setAttribute('role','status');line.append(count,sort);
   const active=el('div','muted'), list=el('div'), pages=el('div','pag');center.append(line,active,list,pages);
-  const overview=panel(right,'馆藏概览');
-  const stats=[['馆藏文献',articles.length.toLocaleString()],['收录年份',years.length ? [...new Set([years.at(-1)[0],years[0][0]])].join('–'):'—'],['文章类型',types.length]];
-  for(const [key,value] of stats){const stat=el('div','stat');stat.append(el('span','muted',key),el('strong','',value));overview.append(stat);}
   facet(right,'按年份浏览','year',years,6,true);
   const recent=panel(right,'最新年份选读');
   const latest=articles.filter(a=>String(a.year)===years[0]?.[0]).slice(0,3);
@@ -152,9 +150,10 @@ function journalList(journal, articles, manifest) {
     list.replaceChildren();
     for(const {a} of matched.slice((page-1)*pageSize,page*pageSize)){
       const row=el('article','row');
+      row.append(el('p','article-kicker',fields([subjects.get(a),a.year])));
       row.append(link(a.title,path(journal.id,paperId(a)),'paper'));
       if(a.chinese_title && a.chinese_title!==a.title) row.append(el('p','zh',a.chinese_title));
-      const sub=el('p','sub');if(a.paper_type)sub.append(el('span','pill',a.paper_type));sub.append(document.createTextNode(fields([a.year,a.authors?.slice(0,3).join(', ')])));row.append(sub);list.append(row);
+      const sub=el('p','sub');if(a.paper_type)sub.append(el('span','pill',a.paper_type));sub.append(document.createTextNode(fields([a.authors?.slice(0,3).join(', ')])));row.append(sub);list.append(row);
     }
     if(!matched.length)list.append(el('p','row muted','没有匹配文献，请调整筛选条件。'));
     pages.replaceChildren();
@@ -170,6 +169,14 @@ function journalList(journal, articles, manifest) {
 }
 async function start(){
   const id=document.documentElement.dataset.journal;
+  if(location.hostname.endsWith('.chatgpt.site') || location.hostname.endsWith('.github.io')){
+    const sites={"exploration":"https://exploration-library.deed.page/","bmemat":"https://bmemat-library.deed.page/","mmr":"https://mmr-library.deed.page/","organoid-research":"https://organoid-library.deed.page/","bioactive-materials":"https://bioactive-materials.deed.page/","jiefangjun-yixue-zazhi":"https://jfjyx-library.deed.page/"};
+    const canonical=new URL(sites[id]);
+    canonical.search=location.search;
+    canonical.hash=location.hash;
+    location.replace(canonical.href);
+    return;
+  }
   let manifest, j, articles, cached=false;
   try {
     manifest=await (await read(new URL('manifest.json',catalog),{cache:'no-cache',signal:AbortSignal.timeout(12000)})).json();
