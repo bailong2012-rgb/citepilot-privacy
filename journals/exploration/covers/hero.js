@@ -1,6 +1,12 @@
 'use strict';
 
 function explorationCoverHero(heading, title) {
+  title.querySelector('.edition').textContent = '开放获取 · 跨学科研究期刊';
+  const description = el('p', 'hero-description', '从纳米材料到生物医学，探索物质、能量与生命科学的交汇。');
+  title.querySelector('h1').after(description);
+  const jumps = el('div', 'hero-jumps');
+  jumps.append(link('检索文献  ↓', '#papers'), link('查看期刊数据', '#journal-data'));
+  title.append(jumps);
   const archive = coverArchive.filter(entry => entry.image);
   if (!archive.length) {
     heading.append(title, link('浏览卷期索引', 'gallery.html#bibliography', 'gallery-entry'));
@@ -22,7 +28,9 @@ function explorationCoverHero(heading, title) {
   dock.append(prev, caption, next, browse);
   const hint = el('span', 'deck-hint', '左右滑动翻阅');
   exhibit.append(deck, hint, dock);
-  heading.append(title, exhibit);
+  const credit = link('轨道摄影 / NASA', 'https://www.nasa.gov/international-space-station/desktop-and-mobile-wallpapers/', 'photo-credit');
+  credit.target='_blank';credit.rel='noopener';
+  heading.append(title, exhibit, credit);
 
   let current = 0;
   const slots = new Map();

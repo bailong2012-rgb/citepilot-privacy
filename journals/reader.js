@@ -3,7 +3,7 @@ const view = document.querySelector('#view');
 const statusBox = document.querySelector('#status');
 const params = new URLSearchParams(location.search);
 const catalog = new URL(document.documentElement.dataset.catalog,location.href);
-const pageSize = 25;
+const pageSize = document.documentElement.dataset.journal === 'exploration' ? 6 : 25;
 function el(tag, className, text) {
   const node = document.createElement(tag);
   if (className) node.className = className;
@@ -106,6 +106,7 @@ function journalList(journal, articles, manifest) {
     figure.append(image,el('figcaption','','栏目插画'));heading.append(title,figure);
   }
   view.append(heading);
+  if (typeof explorationOverview === 'function') view.append(explorationOverview(years, types));
   const layout = el('div','layout'), left=el('aside','left'), center=el('section','center'), right=el('aside','right');
   layout.append(left,center,right); view.append(layout);
   const state={topic:'',year:'',type:''};
@@ -183,23 +184,42 @@ async function start(){
     location.replace(canonical.href);
     return;
   }
-  let manifest, j, articles, cached=false;
+  function present(manifest,j,articles) {
+    view.replaceChildren();
+    if(params.has('paper')){
+      view.append(link('← '+j.name+' 文献馆','./','back'));
+      const a=articles.find(a=>paperId(a)===params.get('paper'));if(!a){view.append(el('p','','当前馆藏中未找到这篇文章。'));return;}
+      showPaper(j,a);document.title=a.title+' · '+j.name;
+    }else journalList(j,articles,manifest);
+    if (location.hash === '#papers' || location.hash === '#journal-data') {
+      document.getElementById(location.hash.slice(1))?.scrollIntoView({behavior:'instant'});
+    }
+  }
+  let bundled;
+  if(id==='exploration' && catalog.origin!==location.origin){
+    try {
+      bundled=await (await read('collection.json')).json();
+      present(bundled,bundled.journal,bundled.journal.articles);
+      statusBox.textContent='';
+    } catch {bundled=null;}
+  }
   try {
-    manifest=await (await read(new URL('manifest.json',catalog),{cache:'no-cache',signal:AbortSignal.timeout(12000)})).json();
-    j=manifest.journals.find(j=>j.id===id);
+    const manifest=await (await read(new URL('manifest.json',catalog),{cache:'no-cache',signal:AbortSignal.timeout(12000)})).json();
+    const j=manifest.journals.find(j=>j.id===id);
     if(!j)throw Error('馆藏目录中尚无本刊。');
-    articles=await loadArticles(j);
-  }catch(error){
+    const articles=await loadArticles(j);
+    if(bundled && bundled.published_at===manifest.published_at && JSON.stringify(bundled.journal.articles)===JSON.stringify(articles)) return;
+    const apply=()=>{statusBox.textContent='';present(manifest,j,articles);};
+    if(bundled && (view.contains(document.activeElement) || window.scrollY>0)) {
+      statusBox.replaceChildren(button('馆藏有更新，载入最新文献',apply));
+    } else apply();
+  } catch(error) {
+    if(bundled) return;
     if(catalog.origin===location.origin)throw error;
     const saved=await (await read('collection.json')).json();
-    manifest=saved; j=saved.journal; articles=j.articles; cached=true;
+    present(saved,saved.journal,saved.journal.articles);
+    statusBox.textContent='正在浏览本刊保存的馆藏版本（'+saved.published_at.slice(0,10)+'）。';
   }
-  if(params.has('paper')){
-    view.append(link('← '+j.name+' 文献馆','./','back'));
-    const a=articles.find(a=>paperId(a)===params.get('paper'));if(!a)throw Error('当前馆藏中未找到这篇文章。');
-    showPaper(j,a);document.title=a.title+' · '+j.name;
-  }else journalList(j,articles,manifest);
-  statusBox.textContent=cached?'正在浏览本刊保存的馆藏版本（'+manifest.published_at.slice(0,10)+'）。':'';
 }
 start().catch(e=>statusBox.replaceChildren(document.createTextNode('暂时无法读取馆藏。'+e.message+'　'),button('重试',()=>location.reload()),link('本刊首页','./')));
 
