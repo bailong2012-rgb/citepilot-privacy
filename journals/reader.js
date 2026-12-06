@@ -3,7 +3,7 @@ const view = document.querySelector('#view');
 const statusBox = document.querySelector('#status');
 const params = new URLSearchParams(location.search);
 const catalog = new URL(document.documentElement.dataset.catalog,location.href);
-const pageSize = document.documentElement.dataset.journal === 'exploration' ? 6 : 25;
+const pageSize = 6;
 function el(tag, className, text) {
   const node = document.createElement(tag);
   if (className) node.className = className;
@@ -99,7 +99,7 @@ function journalList(journal, articles, manifest) {
     const item=el('span','');item.append(el('b','',value),document.createTextNode(' '+label));facts.append(item);
   }
   title.append(facts,el('p','issue-date','馆藏更新　'+manifest.published_at.slice(0,10)));
-  if (journal.id === 'exploration' && typeof explorationCoverHero === 'function') {
+  if (typeof explorationCoverHero === 'function') {
     explorationCoverHero(heading,title);
   } else {
     const figure=el('figure','plate'),image=el('img');image.src='plate.webp';image.alt='本刊栏目科学插画';image.width=480;image.height=270;
@@ -109,7 +109,7 @@ function journalList(journal, articles, manifest) {
   if (typeof explorationOverview === 'function') view.append(explorationOverview(years, types));
   const layout = el('div','layout'), left=el('aside','left'), center=el('section','center'), right=el('aside','right');
   layout.append(left,center,right); view.append(layout);
-  const state={topic:'',year:'',type:''};
+  const state={topic:new Set(),year:new Set(),type:new Set()};
   let page=1;
   const toggles=[];
   function facet(parent,title,key,counts,limit,chart=false) {
@@ -118,9 +118,16 @@ function journalList(journal, articles, manifest) {
     if(counts.length>limit) rest.append(el('summary','','更多（'+(counts.length-limit)+'）'));
     const max=Math.max(...counts.map(pair=>pair[1]));
     counts.forEach(([label,n],i)=>{
-      const item=button('',()=>{state[key]=state[key]===label?'':label;page=1;render();});
+      const item=el('label','facet'), check=el('input','facet-check');
+      check.type='checkbox';
+      check.setAttribute('aria-label',label);
+      check.addEventListener('change',()=>{
+        if(check.checked) state[key].add(label); else state[key].delete(label);
+        page=1;render();
+      });
+      item.append(check);
       item.className='facet'; item.append(el('span','',label),el('small','',n));
-      const target=i<limit?card:rest; target.append(item); toggles.push({item,key,label});
+      const target=i<limit?card:rest; target.append(item); toggles.push({check,key,label});
       if(chart){const bar=el('div','bar'),fill=el('i');fill.style.width=(n/max*100)+'%';bar.append(fill);target.append(bar);}
     });
     if(counts.length>limit) card.append(rest);
@@ -136,20 +143,21 @@ function journalList(journal, articles, manifest) {
   count.setAttribute('role','status');line.append(count,sort);
   const active=el('div','muted'), list=el('div'), pages=el('div','pag');center.append(line,active,list,pages);
   facet(right,'按年份浏览','year',years,6,true);
-  const recent=panel(right,'最新年份选读');
-  const latest=articles.filter(a=>String(a.year)===years[0]?.[0]).slice(0,3);
+  const latest=years.flatMap(([year])=>articles.filter(a=>String(a.year)===year)).slice(0,10);
+  const multipleYears=latest.some(a=>String(a.year)!==years[0]?.[0]);
+  const recent=panel(right,multipleYears?'近年选读':'最新年份选读');
   for(const a of latest) recent.append(link(a.chinese_title || a.title,path(journal.id,paperId(a)),'itemlink'));
   const entries=articles.map(a=>({a,text:[a.title,a.chinese_title,a.doi,...(a.authors||[]),...(a.keywords||[]),...(a.categories||[])].join(' ').toLowerCase()}));
   function render() {
     const terms=input.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
-    const matched=entries.filter(({a,text})=>(!state.year||String(a.year)===state.year)&&(!state.type||a.paper_type===state.type)&&(!state.topic||topicValues(a).includes(state.topic))&&terms.every(t=>text.includes(t)));
+    const matched=entries.filter(({a,text})=>(!state.year.size||state.year.has(String(a.year)))&&(!state.type.size||state.type.has(a.paper_type))&&(!state.topic.size||state.topic.has(subjects.get(a)))&&terms.every(t=>text.includes(t)));
     if(sort.value!=='source') matched.sort((x,y)=>(Number(y.a.year||0)-Number(x.a.year||0))*(sort.value==='new'?1:-1));
-    for(const {item,key,label} of toggles)item.setAttribute('aria-pressed',String(state[key]===label));
+    for(const {check,key,label} of toggles)check.checked=state[key].has(label);
     count.textContent='共 '+matched.length.toLocaleString()+' 条结果';
     active.replaceChildren();
-    const selected=Object.values(state).filter(Boolean);
+    const selected=Object.values(state).flatMap(group=>[...group]);
     if(selected.length||terms.length){
-      const clear=button('清除筛选',()=>{state.year=state.topic=state.type='';input.value='';page=1;render();});
+      const clear=button('清除筛选',()=>{for(const group of Object.values(state))group.clear();input.value='';page=1;render();});
       clear.className='reset'; active.append(document.createTextNode(selected.join(' · ')+'　'),clear);
     }
     list.replaceChildren();
@@ -196,7 +204,7 @@ async function start(){
     }
   }
   let bundled;
-  if(id==='exploration' && catalog.origin!==location.origin){
+  if(catalog.origin!==location.origin){
     try {
       bundled=await (await read('collection.json')).json();
       present(bundled,bundled.journal,bundled.journal.articles);

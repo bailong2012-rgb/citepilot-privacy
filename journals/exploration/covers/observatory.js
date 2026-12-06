@@ -16,19 +16,20 @@ function explorationOverview(years, types) {
   root.id = 'journal-data';
   root.setAttribute('aria-label', '期刊与馆藏数据');
   const profile = el('div', 'journal-profile');
-  const publisher = link('Wiley 期刊主页 ↗','https://onlinelibrary.wiley.com/journal/27662098');
+  const config=window.libraryProfile;
+  const publisher = config ? link('期刊主页 ↗',config.home) : link('Wiley 期刊主页 ↗','https://onlinelibrary.wiley.com/journal/27662098');
   publisher.target = '_blank'; publisher.rel = 'noopener';
-  profile.append(el('h2', '', '期刊档案'), el('p','scope','Exploration 由河南大学、中国生物物理学会纳米生物学分会与 Wiley 合作出版，关注生命科学、光学、能源与材料等领域的交叉研究。'));
+  profile.append(el('h2', '', '期刊档案'), el('p','scope',config?.description || 'Exploration 由河南大学、中国生物物理学会纳米生物学分会与 Wiley 合作出版，关注生命科学、光学、能源与材料等领域的交叉研究。'));
   const facts = el('dl','journal-specs');
-  for (const [term,value] of [['创刊','2021'],['在线 ISSN','2766-2098'],['主编','Xing-Jie Liang']]) {
+  for (const [term,value] of config?.facts || [['创刊','2021'],['在线 ISSN','2766-2098'],['主编','梁兴杰'],['执行主编','师冰洋']]) {
     const pair = el('div'); pair.append(el('dt','',term),el('dd','',value));facts.append(pair);
   }
   profile.append(facts,publisher);
 
   const metrics = el('div','journal-metrics');
-  metrics.append(el('h2','','期刊影响力'));
+  metrics.append(el('h2','',config && !config.metrics ? '馆藏概览' : '期刊影响力'));
   const numbers = el('div','metric-pair');
-  for (const [value,label] of [['30.4','2025 影响因子'],['32.8','CiteScore']]) {
+  for (const [value,label] of (config ? config.metrics || [[years.reduce((n,row)=>n+row[1],0),'篇馆藏文献'],[years.length,'个出版年份']] : null) || [['30.4','2025 影响因子'],['32.8','CiteScore']]) {
     const cell = el('div');cell.append(el('strong','',value),el('span','',label));numbers.append(cell);
   }
   const trend = el('div','impact-trend');
@@ -37,7 +38,8 @@ function explorationOverview(years, types) {
     fill.style.setProperty('--fraction',value/35);track.append(fill);
     row.append(el('span','',year),track,el('b','',value));trend.append(row);
   }
-  metrics.append(numbers,el('p','chart-caption','影响因子变化'),trend);
+  metrics.append(numbers);
+  if(!config) metrics.append(el('p','chart-caption','影响因子变化'),trend);
 
   const archive = el('div','archive-plot'), top = el('div','chart-top'), modes = el('div','chart-switch');
   const bars = el('div','collection-bars');bars.setAttribute('aria-live','polite');
@@ -58,7 +60,8 @@ function explorationOverview(years, types) {
   archive.append(el('p','plot-note','单位为篇，按本站已收录文献统计。'));
   const source = link('指标来源 · Wiley ↗','https://onlinelibrary.wiley.com/journal/27662098');
   source.target='_blank'; source.rel='noopener'; source.className='metric-source';
-  metrics.append(source);
+  if(config){source.href=config.home;source.textContent='出版方指标 ↗';}
+  if(!config || config.metrics) metrics.append(source);
   root.append(profile,metrics,archive);
   if ('IntersectionObserver' in window) {
     const observer = new IntersectionObserver(entries=>{

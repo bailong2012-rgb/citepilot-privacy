@@ -1,8 +1,9 @@
 'use strict';
 
 function explorationCoverHero(heading, title) {
-  title.querySelector('.edition').textContent = '开放获取 · 跨学科研究期刊';
-  const description = el('p', 'hero-description', '从纳米材料到生物医学，探索物质、能量与生命科学的交汇。');
+  const profile = window.libraryProfile;
+  title.querySelector('.edition').textContent = profile ? '期刊文献馆' : '开放获取 · 跨学科研究期刊';
+  const description = el('p', 'hero-description', profile?.scope || '从纳米材料到生物医学，探索物质、能量与生命科学的交汇。');
   title.querySelector('h1').after(description);
   const jumps = el('div', 'hero-jumps');
   jumps.append(link('检索文献  ↓', '#papers'), link('查看期刊数据', '#journal-data'));
@@ -27,10 +28,12 @@ function explorationCoverHero(heading, title) {
   next.setAttribute('aria-label', '下一张封面');
   dock.append(prev, caption, next, browse);
   const hint = el('span', 'deck-hint', '左右滑动翻阅');
+  if (archive.length===1) { prev.hidden=true; next.hidden=true; hint.hidden=true; }
   exhibit.append(deck, hint, dock);
   const credit = link('轨道摄影 / NASA', 'https://www.nasa.gov/international-space-station/desktop-and-mobile-wallpapers/', 'photo-credit');
   credit.target='_blank';credit.rel='noopener';
-  heading.append(title, exhibit, credit);
+  heading.append(title, exhibit);
+  if (!profile) heading.append(credit);
 
   let current = 0;
   const slots = new Map();
@@ -50,7 +53,7 @@ function explorationCoverHero(heading, title) {
         const image = el('img');
         image.src = entry.image;
         image.draggable = false;
-        image.alt = 'Exploration 第 ' + entry.volume + ' 卷第 ' + entry.issue + ' 期' + entry.kind;
+        image.alt = entry.caption || 'Exploration 第 ' + entry.volume + ' 卷第 ' + entry.issue + ' 期' + entry.kind;
         card.append(image); card.draggable = false;
         card.addEventListener('click', e => {
           if (performance.now() < suppressClick) { e.preventDefault(); return; }
@@ -64,7 +67,7 @@ function explorationCoverHero(heading, title) {
       card.tabIndex = position === 'front' ? 0 : -1;
     }
     const a = archive[current];
-    caption.textContent = a.year + ' · 第 ' + a.volume + ' 卷第 ' + a.issue + ' 期 · ' + a.kind;
+    caption.textContent = a.caption || a.year + ' · 第 ' + a.volume + ' 卷第 ' + a.issue + ' 期 · ' + a.kind;
   }
   function move(step) {current = wrap(current + step);draw();}
   let origin, suppressClick = 0, lastMove = -Infinity;

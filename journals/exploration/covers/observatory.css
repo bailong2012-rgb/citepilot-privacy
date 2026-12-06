@@ -1,6 +1,6 @@
 /* Exploration journal identity, navigation and reading surfaces. */
 :root {
-  --paper: #f7f8f6;
+  --paper: #fcfdfa;
   --ink: #122021;
   --wine: #08645f;
   --line: #ccd4ce;
@@ -157,3 +157,5 @@ html[data-journal="exploration"] main {max-width:none;padding:0 0 50px;min-heigh
 @media(max-width:690px) {
  .hero::after {content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(180deg,#0511129c,transparent 62%)}
 }
+
+.right {position:static}

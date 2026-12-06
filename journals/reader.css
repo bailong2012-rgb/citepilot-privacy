@@ -9,3 +9,11 @@ main{min-height:80vh;padding-block:16px 48px}.hero{display:grid;grid-template-co
 @media(max-width:950px){.layout{grid-template-columns:minmax(155px,.8fr) minmax(0,2.3fr)}.right{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.hero{min-height:185px}}
 @media(max-width:640px){main{padding-top:10px}.hero{min-height:160px;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}.hero-copy{padding:14px}.hero h1{font-size:clamp(24px,6.6vw,34px);margin:6px 0 10px}.facts{gap:7px}.facts span{font-size:12px}.facts b{font-size:15px}.issue-date{font-size:11px}.layout{display:flex;flex-direction:column;gap:14px;margin-top:16px}.layout>*{width:100%}.left .panel{margin:0}.left .panel h2{margin-bottom:8px}.left .facet{display:inline-flex;width:auto;border:1px solid var(--rule);margin:0 5px 5px 0;font-size:12px;gap:4px;padding:3px 6px}.left .facet[aria-pressed=true]{border-color:var(--accent)}.left .facet small{font-size:11px}.right{display:block}.hero h1 em{display:block}.install{font-size:12px}}
 
+
+label.facet {cursor:pointer;justify-content:flex-start;align-items:center;gap:9px}
+label.facet small {margin-left:auto}
+.facet .facet-check {appearance:none;flex:none;width:15px;height:15px;margin:0;display:grid;place-content:center;border:1px solid #8a9e94;border-radius:4px;background:white;cursor:pointer}
+.facet .facet-check:checked {background:var(--accent);border-color:var(--accent)}
+.facet-check:checked::after {content:"";width:7px;height:4px;border:solid white;border-width:0 0 2px 2px;transform:translateY(-1px) rotate(-45deg)}
+.facet:has(.facet-check:checked) {color:var(--accent);font-weight:650}
+@media(forced-colors:active){.facet .facet-check {appearance:auto}}

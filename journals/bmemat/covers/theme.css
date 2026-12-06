@@ -1,0 +1,14 @@
+body { --accent:#8b2947; --wine:#8b2947; }
+ .journal-nav .brand {color:#8b2947;font-size:clamp(16px,2vw,25px)}
+ .hero {background:#431824}
+ .hero::before {background:linear-gradient(90deg,#431824ef,#431824a8),url('../plate.webp') center/cover}
+ .observatory {background:#431824}
+ .hero h1 {font-size:clamp(38px,5vw,76px)}
+ .journal-nav .install,.gallery-entry {background:#ffe1e6;color:#431824}
+ .article-kicker,.reference-tools a {color:#8b2947}
+ .chart-track i,.bar i {background:#8b2947}
+ .observatory .chart-track i {background:#ffe1e6}
+ .gallery-page .primary,.gallery-page #years button[aria-pressed=true] {background:#8b2947;color:white}
+ html[data-journal] main {max-width:none;padding:0 0 50px}
+ @media(max-width:690px){.hero h1 {font-size:clamp(30px,8vw,45px)}.journal-nav .brand {font-size:16px;letter-spacing:-.04em}}
+ 
