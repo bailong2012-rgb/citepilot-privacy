@@ -163,3 +163,66 @@ html[data-journal="exploration"] main {max-width:none;padding:0 0 50px;min-heigh
 #installer .manual-crx {display:inline-flex;align-items:center;flex-wrap:wrap;gap:10px;margin:7px 0 5px;padding:9px 13px;border-radius:3px;background:#173d31;color:#fff;text-decoration:none;font:650 13px/1.4 var(--type)}
 #installer .manual-crx:hover {background:#245541}
 #installer .manual-crx span {color:#d5e9dc;font-size:11px;font-weight:500}
+
+/* Fit the usable viewport when phones rotate or foldables change width. */
+body {
+  padding-left: env(safe-area-inset-left, 0px);
+  padding-right: env(safe-area-inset-right, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+header.journal-nav, .gallery-page header.journal-nav {
+  padding-top: env(safe-area-inset-top, 0px);
+}
+.hero-copy, .hero .exhibit, .layout > *, .spread > *, .shelf > * { min-width: 0; }
+.hero .cover-dock, .exhibit .issue-nav {
+  max-width: 100%;
+  flex-wrap: wrap;
+}
+.cover-dock .cover-caption, .details h1, .tile strong, #references a { overflow-wrap: anywhere; }
+.cover-dock .cover-caption { white-space: normal; }
+.gallery-page #years { justify-content: flex-start; }
+#reader, #installer {
+  max-width: calc(100% - 16px - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px));
+  max-height: calc(100vh - 20px);
+  max-height: calc(100dvh - 20px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px));
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+@media (min-width: 691px) and (max-width: 950px) {
+  .hero { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .cover-deck { --size: clamp(130px, 18vw, 166px); }
+  .journal-nav nav { gap: 12px; }
+  .nav-sections { gap: 14px; padding-right: 0; }
+}
+@media (max-width: 690px) {
+  .journal-nav .brand { min-width: 0; line-height: 1.15; overflow-wrap: anywhere; }
+  .journal-nav .brand img { max-width: 100%; }
+  .journal-nav .install { flex-shrink: 0; min-height: 40px; }
+  .search input, .line select, .issue-nav select { font-size: 16px; }
+  .line, .hero-jumps { flex-wrap: wrap; }
+  .cover-dock button { width: 40px; height: 40px; }
+  .cover-dock a, .reference-tools :is(button,a), .pager button, #years button {
+    display: inline-flex; align-items: center; justify-content: center; min-height: 40px;
+  }
+  .left label.facet, .right label.facet, .line select, .pag button { min-height: 40px; }
+  .gallery-page .tile, .gallery-page #references { overflow-wrap: anywhere; }
+  #installer .install-close { width: 42px; height: 42px; flex-shrink: 0; }
+  .cover-counter { white-space: nowrap; }
+}
+@media (max-width: 380px) {
+  :root { --gutter: 12px; }
+  .hero .cover-deck { --size: clamp(94px, 32vw, 122px); }
+  .exhibit .issue-tabs { flex-wrap: wrap; justify-content: center; }
+  #reader .reader-top, #reader .pager { padding-inline: 10px; }
+  #reader .reader-top { flex-wrap: wrap; gap: 4px; }
+}
+@media (orientation: landscape) and (max-height: 500px) {
+  .left { position: static; }
+  #reader .spread { grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); }
+  #reader #art { max-height: 54vh; max-height: 54dvh; }
+  #reader .reader-top { position: sticky; top: 0; z-index: 1; background: inherit; }
+}
+@supports not (grid-template-columns: subgrid) {
+  .collection-bars { display: block; }
+  .collection-bars .distribution { grid-template-columns: minmax(70px, 35%) minmax(0, 1fr) 25px; }
+}
