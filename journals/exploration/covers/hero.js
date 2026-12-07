@@ -36,6 +36,9 @@ function explorationCoverHero(heading, title) {
   if (!profile) heading.append(credit);
 
   let current = 0;
+  const updateNavigator = typeof createCoverNavigator === 'function'
+    ? createCoverNavigator(exhibit, archive, index => {current=index;draw();})
+    : null;
   const slots = new Map();
   const wrap = n => (n + archive.length) % archive.length;
   function draw() {
@@ -66,6 +69,7 @@ function explorationCoverHero(heading, title) {
       card.dataset.position = position;
       card.tabIndex = position === 'front' ? 0 : -1;
     }
+    if (updateNavigator) updateNavigator(current);
     const a = archive[current];
     caption.textContent = a.caption || a.year + ' · 第 ' + a.volume + ' 卷第 ' + a.issue + ' 期 · ' + a.kind;
   }

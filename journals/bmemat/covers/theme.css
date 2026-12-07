@@ -11,4 +11,12 @@ body { --accent:#8b2947; --wine:#8b2947; }
  .gallery-page .primary,.gallery-page #years button[aria-pressed=true] {background:#8b2947;color:white}
  html[data-journal] main {max-width:none;padding:0 0 50px}
  @media(max-width:690px){.hero h1 {font-size:clamp(30px,8vw,45px)}.journal-nav .brand {font-size:16px;letter-spacing:-.04em}}
- 
+
+.issue-nav {display:flex;align-items:center;justify-content:center;gap:12px;margin-top:12px;padding:7px 10px;border-top:1px solid #eed3da54;color:#fff5f6}
+.issue-nav select {background:#36151f;color:white;border:1px solid #b9929b;border-radius:3px;padding:4px;font:12px var(--type)}
+.issue-tabs {display:flex;gap:5px}
+.issue-tabs button {background:transparent;color:#eee0e6;border:1px solid transparent;border-radius:3px;display:grid;justify-items:center;gap:2px;padding:3px 5px;font:10px var(--type);cursor:pointer}
+.issue-tabs img {display:block;height:32px;max-width:32px;object-fit:contain}
+.issue-tabs button[aria-pressed=true] {border-color:#ffd5db;background:#612f3e;color:white}
+.cover-counter {font:12px var(--type);font-variant-numeric:tabular-nums}
+@media(max-width:480px){.issue-nav {gap:6px;padding-inline:0}.cover-dock {flex-wrap:wrap}.cover-caption {white-space:normal}.issue-tabs {gap:2px}}
