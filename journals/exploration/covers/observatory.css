@@ -159,3 +159,7 @@ html[data-journal="exploration"] main {max-width:none;padding:0 0 50px;min-heigh
 }
 
 .right {position:static}
+
+#installer .manual-crx {display:inline-flex;align-items:center;flex-wrap:wrap;gap:10px;margin:7px 0 5px;padding:9px 13px;border-radius:3px;background:#173d31;color:#fff;text-decoration:none;font:650 13px/1.4 var(--type)}
+#installer .manual-crx:hover {background:#245541}
+#installer .manual-crx span {color:#d5e9dc;font-size:11px;font-weight:500}
