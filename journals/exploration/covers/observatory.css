@@ -173,6 +173,9 @@ body {
 header.journal-nav, .gallery-page header.journal-nav {
   padding-top: env(safe-area-inset-top, 0px);
 }
+.hero .exhibit { grid-template-columns: minmax(0, 1fr); }
+/* Leave room for the translated and rotated covers on either side. */
+.cover-deck .deck-card { max-width: 40%; }
 .hero-copy, .hero .exhibit, .layout > *, .spread > *, .shelf > * { min-width: 0; }
 .hero .cover-dock, .exhibit .issue-nav {
   max-width: 100%;
@@ -190,6 +193,16 @@ header.journal-nav, .gallery-page header.journal-nav {
 }
 @media (min-width: 691px) and (max-width: 950px) {
   .hero { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .layout > .left { position: static; }
+  .hero .cover-dock {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    justify-items: center;
+    text-align: center;
+  }
+  .cover-dock .cover-caption { grid-column: 2; }
+  .cover-dock .gallery-entry { grid-column: 1 / -1; margin-inline: 0; }
   .cover-deck { --size: clamp(130px, 18vw, 166px); }
   .journal-nav nav { gap: 12px; }
   .nav-sections { gap: 14px; padding-right: 0; }
