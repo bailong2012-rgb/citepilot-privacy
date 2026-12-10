@@ -1,11 +1,11 @@
 {
   "format": "CitePilotCatalog",
   "schema": 1,
-  "revision": 13,
-  "version": "2026-12-03.13",
-  "published_at": "2026-12-03T13:48:38.000716+00:00",
-  "snapshot": "snapshots/d616f6669f304b1cb88e381c73dac47077af398c70075e07ebf9c5a51b8374f7.json",
-  "sha256": "d616f6669f304b1cb88e381c73dac47077af398c70075e07ebf9c5a51b8374f7",
+  "revision": 14,
+  "version": "2026-12-10.14",
+  "published_at": "2026-12-10T14:01:03.608217+00:00",
+  "snapshot": "snapshots/9428d99c4b998f68134fd172105258681d67e7bd65103cd8495e1e3c8803dbba.json",
+  "sha256": "9428d99c4b998f68134fd172105258681d67e7bd65103cd8495e1e3c8803dbba",
   "journals": [
     {
       "id": "bmemat",
@@ -28,15 +28,15 @@
       "aliases": [
         "MMR"
       ],
-      "snapshot": "snapshots/0cdffc9d977f5c7117f8cf8b6a0db7ed7f9f9567506f1d82754f95b007ef44be.json",
-      "sha256": "0cdffc9d977f5c7117f8cf8b6a0db7ed7f9f9567506f1d82754f95b007ef44be"
+      "snapshot": "snapshots/950796791557a24b254b3f1a491ef1bce280f7205fd5470a03eafd81534d682d.json",
+      "sha256": "950796791557a24b254b3f1a491ef1bce280f7205fd5470a03eafd81534d682d"
     },
     {
       "id": "jiefangjun-yixue-zazhi",
       "name": "解放军医学杂志",
       "code": "解放军医学杂志",
-      "snapshot": "snapshots/b141be7f7d2cbc2eb2157e9fb902b90027b68566815499fea102067f64286f3a.json",
-      "sha256": "b141be7f7d2cbc2eb2157e9fb902b90027b68566815499fea102067f64286f3a"
+      "snapshot": "snapshots/6bc1d2790090e4a9f04c5e9bf5a25bb60d7728af4d02fa6951d8b6651cdb7ccf.json",
+      "sha256": "6bc1d2790090e4a9f04c5e9bf5a25bb60d7728af4d02fa6951d8b6651cdb7ccf"
     },
     {
       "id": "bioactive-materials",
