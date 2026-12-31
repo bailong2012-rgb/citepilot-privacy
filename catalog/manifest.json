@@ -1,18 +1,18 @@
 {
   "format": "CitePilotCatalog",
   "schema": 1,
-  "revision": 14,
-  "version": "2026-12-10.14",
-  "published_at": "2026-12-10T14:01:03.608217+00:00",
-  "snapshot": "snapshots/9428d99c4b998f68134fd172105258681d67e7bd65103cd8495e1e3c8803dbba.json",
-  "sha256": "9428d99c4b998f68134fd172105258681d67e7bd65103cd8495e1e3c8803dbba",
+  "revision": 15,
+  "version": "2026-12-31.15",
+  "published_at": "2026-12-31T09:08:59.367Z",
+  "snapshot": "snapshots/77719a1cbc75e8c60b479682c436c5bf19264cc775e8307d7d2f9e3db2e7e3ba.json",
+  "sha256": "77719a1cbc75e8c60b479682c436c5bf19264cc775e8307d7d2f9e3db2e7e3ba",
   "journals": [
     {
       "id": "bmemat",
       "name": "BMEMat",
       "code": "BMEMAT",
-      "snapshot": "snapshots/c5d91c26b5db9325b20e57ddaf460a66524f5b6c9679e866334e35cac0dd270c.json",
-      "sha256": "c5d91c26b5db9325b20e57ddaf460a66524f5b6c9679e866334e35cac0dd270c"
+      "snapshot": "snapshots/6bbfdec42fcc79dfb293550db22fbbc249e4b8d2b123e6e347ca6524e33ea9fd.json",
+      "sha256": "6bbfdec42fcc79dfb293550db22fbbc249e4b8d2b123e6e347ca6524e33ea9fd"
     },
     {
       "id": "organoid-research",
